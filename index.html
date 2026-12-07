@@ -4,41 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>凜櫻雪｜自介</title>
-<meta name="description" content="凜櫻雪的自介：基本資料、坑單、原神／星穹鐵道／光遇帳號與好友碼。">
-<meta name="theme-color" content="#100c18">
-<link rel="icon" href="images/avatar.jpg">
+<!-- 改動：描述補上星布谷地，並改成五段式的說法 -->
+<meta name="description" content="凜櫻雪的玩家自介：關於我、原神／星穹鐵道／光遇／星布谷地的遊戲經歷、技能成就與加好友資訊。">
+<meta name="theme-color" content="#110d1f">
+<link rel="icon" href="images/avatar.webp" type="image/webp">
 
-<!-- 分享到 Discord / LINE 時的預覽 -->
+<!-- 分享到 Discord / LINE 時的預覽（og:image 保留 JPEG，部分 App 的預覽不支援 WebP） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="凜櫻雪｜自介">
-<meta property="og:description" content="基本資料、坑單、原神／星穹鐵道／光遇帳號與好友碼。">
+<meta property="og:description" content="關於我、遊戲經歷、技能成就，以及 UID／好友碼一鍵複製。">
 <meta property="og:image" content="https://ei0626.github.io/Game-profile/images/sky.jpeg">
+
+<!-- 改動：新增遊戲感字體 Chakra Petch（稜角造型，呼應低多邊形）。
+     只載入拉丁字母子集約 2 個字重（各約 15KB），中文沿用系統字體，避免首屏超過 200KB。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+
+<!-- 改動：頭像改用 WebP 並預先載入，首屏最大的圖片能更早出現 -->
+<link rel="preload" as="image" href="images/avatar.webp" type="image/webp">
 
 <style>
 /* =====================================================
    基本設定
+   改動：視覺從「柔和夜色」改為「低多邊形（Low Poly）」。
+   配色三個主色（皆已驗算 WCAG AA，對深色卡片背景 ≥ 4.5:1）：
+     薰衣草紫 #B8A6FF（主色，標題／連結）   對 #1D1733 = 8.1:1
+     櫻花粉   #F5A8C9（強調，主推／圓點）   對 #1D1733 = 9.3:1
+     冰晶青   #7FE0D0（點綴，稜面高光）     對 #1D1733 = 11.0:1
+   次要文字 #B9B0CC = 8.3:1、淡色文字 #968DAD = 5.5:1（原本的半透明淡字未達標，已改）
    ===================================================== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg-main: #100c18;
-    --bg-card: rgba(32, 25, 47, 0.82);
-    --bg-card-hover: rgba(43, 34, 62, 0.94);
-    --bg-inset: rgba(0, 0, 0, 0.18);
+    --bg: #110d1f;
+    --card: #1d1733;
+    --card-2: #2a2147;
+    --edge: rgba(184, 166, 255, 0.24);
 
-    --purple: #9b7bea;
-    --purple-light: #c9b7ff;
-    --purple-dark: #7152c5;
-    --sakura: #f3a6c8;
+    --lav: #b8a6ff;
+    --lav-deep: #6a4fd0;
+    --sakura: #f5a8c9;
+    --cyan: #7fe0d0;
 
-    --text-main: #f5f2ff;
-    --text-secondary: #aaa1ba;
-    --text-faint: rgba(170, 161, 189, 0.5);
+    --text: #f4f1ff;
+    --text-2: #b9b0cc;
+    --text-3: #968dad;
 
-    --border: rgba(180, 150, 255, 0.16);
     --green: #8de0ae;
-    --shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
-    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --cut: 14px;
+    /* 切角多邊形：所有卡片共用，形成低多邊形的稜角輪廓 */
+    --chamfer: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    --chamfer-sm: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+
+    --font-game: "Chakra Petch", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --mono: "Chakra Petch", "SFMono-Regular", Consolas, monospace;
+    --nav-h: 60px;
 }
 
 html { scroll-behavior: smooth; }
@@ -46,490 +67,550 @@ html { scroll-behavior: smooth; }
 body {
     min-height: 100vh;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    color: var(--text-main);
-    line-height: 1.65;
-    background: var(--bg-main);
-    padding: 45px 20px 30px;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--bg);
 }
 
-/* 固定背景改用偽元素，比 background-attachment: fixed 順，手機也有效 */
-body::before {
-    content: "";
-    position: fixed; inset: 0; z-index: -1;
+/* 改動：背景由放射漸層改為 JS 產生的低多邊形網格（見 drawPolyBg），這裡只放定位 */
+#poly-bg {
+    position: fixed; inset: -40px;
+    width: calc(100% + 80px); height: calc(100% + 80px);
+    z-index: -1;
     pointer-events: none;
-    background:
-        radial-gradient(circle at 10% 5%, rgba(137, 91, 220, 0.20), transparent 30%),
-        radial-gradient(circle at 90% 90%, rgba(100, 70, 180, 0.16), transparent 32%);
+    will-change: transform;
 }
 
-/* 鍵盤操作時的焦點框 */
-:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
-.container { width: 100%; max-width: 1600px; margin: 0 auto; }
+.container { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 18px; }
+
+.skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    padding: 8px 14px; background: var(--lav); color: #130e24; font-weight: 700;
+}
+.skip:focus { top: 12px; }
 
 /* =====================================================
-   Hero
+   通用：稜面卡片
+   改動：卡片改成切角多邊形＋斜向硬邊漸層，模擬低多邊形的「面」。
+   ::before 是內層底色（外層露出 1px 當邊框），::after 是滑過時掃過的稜面光澤。
    ===================================================== */
-.hero {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 26px;
-}
-
-.avatar {
-    width: 96px; height: 96px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 46px;
-    object-fit: cover;
-    background: linear-gradient(135deg, #5b3f8f, #2a1f3d);
-    border: 2px solid rgba(243, 166, 200, 0.35);
-    box-shadow: 0 10px 28px rgba(155, 123, 234, 0.25);
-}
-
-.hero-label {
-    color: var(--purple-light);
-    font-size: 12.5px; font-weight: 600;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    font-size: 40px; font-weight: 650;
-    letter-spacing: -0.5px;
-    line-height: 1.25;
-}
-
-.hero p { color: var(--text-secondary); font-size: 16.5px; margin-top: 2px; }
-
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
-.tag {
-    font-size: 13.5px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(155, 123, 234, 0.13);
-    color: var(--purple-light);
-    border: 1px solid var(--border);
-}
-
-/* =====================================================
-   分頁導覽
-   ===================================================== */
-.tabs {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 10px 0;
-    margin-bottom: 18px;
-    transition: background .2s;
-}
-/* 只有黏在頂端時才加底色，平常不會擋到背景漸層 */
-.tabs.stuck { background: linear-gradient(var(--bg-main) 75%, transparent); }
-.tabs::-webkit-scrollbar { display: none; }
-
-.tab {
-    flex-shrink: 0;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text-secondary);
-    font: inherit; font-size: 15px; font-weight: 600;
-    padding: 9px 18px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background .2s, color .2s, border-color .2s;
-}
-.tab:hover { color: var(--text-main); }
-.tab.active {
-    background: var(--purple-dark);
-    border-color: var(--purple);
-    color: #fff;
-}
-
-.page { display: none; flex-direction: column; gap: 14px; animation: fade .25s ease; }
-.page.active { display: flex; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-/* =====================================================
-   卡片
-   ===================================================== */
-.card {
+.facet {
+    position: relative;
+    isolation: isolate;
     padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: var(--bg-card);
-    box-shadow: var(--shadow);
+    background: var(--edge);
+    clip-path: var(--chamfer);
 }
+.facet::before {
+    content: "";
+    position: absolute; inset: 1px; z-index: -2;
+    clip-path: var(--chamfer);
+    background:
+        linear-gradient(158deg, rgba(255, 255, 255, 0.045) 0 28%, transparent 28%),
+        linear-gradient(24deg, rgba(0, 0, 0, 0.16) 0 22%, transparent 22%),
+        linear-gradient(135deg, var(--card-2), var(--card) 48%, #191330);
+}
+/* 微交互 1：稜面光澤掃過（純 CSS） */
+.facet::after {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(184, 166, 255, 0.10) 46%, rgba(127, 224, 208, 0.14) 50%, transparent 58%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    transition: background-position .8s ease;
+}
+.facet:hover::after { background-position: -30% 0; }
 
-.card h2 {
-    font-size: 18px; font-weight: 650;
-    color: var(--purple-light);
+.facet h3 {
+    font-size: 18px; font-weight: 700;
+    color: var(--lav);
     margin-bottom: 12px;
     display: flex; align-items: center; gap: 8px;
 }
 
 .card p, .card li { font-size: 16px; }
 .card p + p { margin-top: 8px; }
-.muted { color: var(--text-secondary); }
+.muted { color: var(--text-2); }
 .small { font-size: 14px !important; }
 
-.callout {
-    display: flex; gap: 12px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: rgba(155, 123, 234, 0.10);
-    border: 1px solid var(--border);
-    font-size: 16px;
+/* =====================================================
+   導覽列
+   改動：原本是「分頁切換」，改成單頁捲動＋錨點，
+   五個區塊依序排列，捲到哪裡就亮哪一個（scrollspy）。
+   ===================================================== */
+.nav {
+    position: sticky; top: 0; z-index: 20;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    background: linear-gradient(rgba(17, 13, 31, 0.94) 70%, rgba(17, 13, 31, 0));
+    backdrop-filter: blur(4px);
 }
-.callout .emoji { font-size: 24px; line-height: 1.4; }
+.nav ul {
+    list-style: none;
+    display: flex; gap: 6px;
+    overflow-x: auto; scrollbar-width: none;
+    width: 100%;
+}
+.nav ul::-webkit-scrollbar { display: none; }
+.nav a {
+    display: block; flex-shrink: 0;
+    padding: 8px 16px;
+    font-family: var(--font-game); font-size: 15px; font-weight: 700;
+    color: var(--text-2);
+    text-decoration: none;
+    background: rgba(42, 33, 71, 0.7);
+    clip-path: var(--chamfer-sm);
+    transition: color .2s, background .2s;
+    white-space: nowrap;
+}
+.nav a:hover { color: var(--text); }
+.nav a[aria-current="true"] { background: var(--lav-deep); color: #fff; }
+.nav a:focus-visible { outline-offset: -4px; }
 
-/* 表格 → 資訊列 */
-.info { display: grid; grid-template-columns: max-content 1fr; gap: 0; }
+/* =====================================================
+   Hero
+   改動：加上一句帶遊戲元素的自我介紹、數值面板（像角色面板），
+   頭像改成六角形外框，以及兩個行動按鈕。
+   ===================================================== */
+.hero {
+    display: grid;
+    gap: 22px;
+    padding: 34px 0 30px;
+}
+.hero-main { display: flex; gap: 18px; align-items: center; }
+
+.avatar-frame {
+    flex-shrink: 0;
+    width: 104px; height: 104px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--sakura), var(--lav) 50%, var(--cyan));
+    clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+.avatar {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover;
+    clip-path: inherit;
+    background: var(--card-2);
+}
+
+.label {
+    font-family: var(--font-game);
+    color: var(--cyan);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.hero h1 { font-size: 38px; font-weight: 700; line-height: 1.2; letter-spacing: 1px; }
+.hero .lead { font-size: 17px; margin-top: 8px; max-width: 46em; }
+.hero .nick { color: var(--text-2); font-size: 15px; margin-top: 4px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag {
+    font-size: 13.5px;
+    padding: 4px 12px;
+    background: rgba(184, 166, 255, 0.14);
+    color: var(--lav);
+    clip-path: var(--chamfer-sm);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.stats {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+.stat {
+    padding: 14px 16px;
+    --cut: 10px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.stat::before { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.stat b {
+    display: block;
+    font-family: var(--font-game); font-size: 28px; line-height: 1.15;
+    color: var(--text);
+}
+.stat b small { font-size: 15px; color: var(--lav); margin-left: 2px; }
+.stat span { font-size: 13.5px; color: var(--text-2); }
+
+/* 按鈕 */
+.cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-family: var(--font-game); font-size: 16px; font-weight: 700;
+    padding: 11px 24px;
+    border: none;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7b5fe0, var(--lav-deep));
+    clip-path: var(--chamfer-sm);
+    cursor: pointer;
+    transition: filter .2s, transform .15s;
+}
+.cta:hover { filter: brightness(1.12); }
+.cta:active { transform: scale(0.96); }
+.cta.ghost { background: rgba(42, 33, 71, 0.9); color: var(--lav); }
+.cta:focus-visible { outline-offset: -4px; }
+
+/* =====================================================
+   區塊
+   ===================================================== */
+.section { padding: 34px 0 10px; scroll-margin-top: calc(var(--nav-h) + 6px); }
+.section-head { margin-bottom: 18px; }
+.section-head h2 { font-size: 28px; font-weight: 700; line-height: 1.3; }
+.section-head p { color: var(--text-2); margin-top: 4px; max-width: 46em; }
+
+.grid { display: grid; gap: 14px; }
+
+/* 資訊列 */
+.info { display: grid; grid-template-columns: max-content 1fr; }
 .info dt, .info dd {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     font-size: 16px;
 }
-.info dt { color: var(--text-secondary); padding-right: 22px; white-space: nowrap; }
+.info dt { color: var(--text-2); padding-right: 20px; white-space: nowrap; }
 .info dt:last-of-type, .info dd:last-of-type { border-bottom: none; }
 
 ul.list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-ul.list li { position: relative; padding-left: 18px; }
+ul.list li { position: relative; padding-left: 20px; }
+/* 改動：項目符號由圓點改成小三角形，呼應低多邊形 */
 ul.list li::before {
-    content: ""; position: absolute; left: 3px; top: .65em;
-    width: 6px; height: 6px; border-radius: 50%;
+    content: ""; position: absolute; left: 2px; top: .55em;
+    width: 9px; height: 9px;
     background: var(--sakura);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .chip {
     font-size: 15px;
-    padding: 6px 13px;
-    border-radius: 10px;
-    background: var(--bg-inset);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 5px 13px;
+    background: rgba(0, 0, 0, 0.22);
+    clip-path: var(--chamfer-sm);
 }
-.chip.main {
-    background: rgba(243, 166, 200, 0.14);
-    border-color: rgba(243, 166, 200, 0.35);
-    color: #ffd6e8;
-    font-weight: 600;
-}
-.chip small { color: var(--purple-light); font-family: var(--mono); margin-left: 4px; }
+.chip.main { background: rgba(245, 168, 201, 0.18); color: #ffd6e8; font-weight: 700; }
+.chip small { color: var(--lav); font-family: var(--mono); margin-left: 4px; }
 
-.sub-label { font-size: 13.5px; color: var(--text-secondary); margin: 14px 0 8px; }
+.sub-label { font-size: 13.5px; color: var(--text-2); margin: 14px 0 8px; }
 .sub-label:first-of-type { margin-top: 0; }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+s { color: var(--text-3); }
 
 /* 折疊 */
-details {
-    border-radius: 12px;
-    background: var(--bg-inset);
-    border: 1px solid rgba(255, 255, 255, 0.04);
-}
+details { background: rgba(0, 0, 0, 0.2); clip-path: var(--chamfer-sm); }
 details + details { margin-top: 8px; }
 summary {
     cursor: pointer;
     padding: 11px 14px;
-    font-size: 16px; font-weight: 600;
+    font-size: 16px; font-weight: 700;
     list-style: none;
     display: flex; justify-content: space-between; align-items: center;
 }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "＋"; color: var(--purple-light); font-weight: 400; }
+summary::after { content: "＋"; color: var(--lav); font-weight: 400; }
 details[open] summary::after { content: "－"; }
+summary:focus-visible { outline-offset: -4px; }
 details > .body { padding: 0 14px 14px; }
 
-/* 導覽卡 */
-.nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.nav-card {
-    text-align: left;
-    font: inherit; color: inherit;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--bg-inset);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    cursor: pointer;
-    transition: transform .2s, border-color .2s, background .2s;
+/* =====================================================
+   遊戲經歷：存檔卡
+   改動：原本四個遊戲各自一個分頁，改成同一區塊裡的「存檔卡」，
+   每張卡上方是遊戲圖示＋入坑時間＋一句話總結，資料一眼就能比較。
+   ===================================================== */
+.save-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.save-head .game-icon { width: 56px; height: 56px; }
+.save-head h3 { margin: 0; font-size: 20px; color: var(--text); }
+.save-meta { font-size: 13.5px; color: var(--cyan); font-family: var(--font-game); letter-spacing: .5px; }
+.save-card { scroll-margin-top: calc(var(--nav-h) + 10px); }
+.save-card .uid-row { margin-top: 14px; }
+.save-card .wip {
+    padding: 14px; text-align: center;
+    color: var(--text-2); font-size: 15px;
+    background: repeating-linear-gradient(135deg, rgba(184, 166, 255, 0.06) 0 12px, transparent 12px 24px);
+    clip-path: var(--chamfer-sm);
 }
-.nav-card:hover { transform: translateY(-2px); border-color: rgba(180, 150, 255, 0.3); background: rgba(155, 123, 234, 0.08); }
-.nav-card .t { font-weight: 600; font-size: 16px; }
-.nav-card .d { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
 
-.cta {
-    align-self: center; justify-self: center;
-    font: inherit; font-size: 16px; font-weight: 600;
-    padding: 12px 28px;
-    border: none; border-radius: 999px;
-    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 8px 22px rgba(113, 82, 197, 0.35);
+/* 光遇入坑時間軸 */
+.timeline { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; margin: 2px 0 6px; }
+.timeline li {
+    position: relative;
+    font-size: 13.5px;
+    padding: 4px 18px 4px 12px;
+    background: rgba(0, 0, 0, 0.22);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+    margin-right: -4px;
 }
-.cta:hover { filter: brightness(1.1); }
+.timeline li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.timeline b { font-family: var(--font-game); color: var(--lav); margin-right: 4px; }
+.timeline .on b { color: var(--green); }
 
-.photo { width: 100%; height: auto; border-radius: 14px; display: block; border: 1px solid var(--border); }
+.photo {
+    display: block; width: 100%; height: auto;
+    clip-path: var(--chamfer);
+    background: var(--card);
+}
+figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
 
-s { color: var(--text-faint); }
+/* 技能條：不打分數，只標示類別，避免捏造數值 */
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.skill-list li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.22);
+    clip-path: var(--chamfer-sm);
+    font-size: 15.5px;
+}
+.skill-list .gem {
+    width: 14px; height: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--cyan), var(--lav));
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.skill-list small { margin-left: auto; color: var(--text-3); font-size: 13px; white-space: nowrap; }
 
 /* =====================================================
-   遊戲 ID 卡片（原本功能）
+   加好友：遊戲 ID 卡片（原本功能，改成稜面外觀）
    ===================================================== */
 #game-list { display: flex; flex-direction: column; gap: 14px; }
-
-.game-card {
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: var(--bg-card);
-    box-shadow: var(--shadow);
-    transition: transform .2s, background .2s, border-color .2s;
-}
-.game-card:hover { transform: translateY(-2px); background: var(--bg-card-hover); border-color: rgba(180, 150, 255, 0.28); }
+.game-card { transition: transform .2s; }
+.game-card:hover { transform: translateY(-3px); }
 
 .game-header { display: flex; align-items: center; }
-
 .game-icon {
-    width: 64px; height: 64px; flex-shrink: 0;
-    border-radius: 15px;
+    width: 60px; height: 60px; flex-shrink: 0;
     object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* 改動：圖示裁成八角形，和卡片切角一致 */
+    clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
     background: linear-gradient(135deg, #3d2d5d, #21182f);
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
 }
-.emoji-icon { display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.emoji-icon { display: flex; align-items: center; justify-content: center; font-size: 28px; }
 
-.game-info { margin-left: 16px; min-width: 0; }
-.game-name { font-size: 18px; font-weight: 600; }
-.game-type { margin-top: 2px; color: var(--text-secondary); font-size: 13.5px; }
+.game-info { margin-left: 14px; min-width: 0; }
+.game-name { font-size: 18px; font-weight: 700; }
+.game-type { margin-top: 1px; color: var(--text-2); font-size: 13.5px; }
 
 .uid-row, .friend-code {
     display: flex; align-items: center; gap: 12px;
-    padding: 11px 13px;
-    border-radius: 12px;
-    background: var(--bg-inset);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.24);
+    clip-path: var(--chamfer-sm);
 }
-.uid-row { margin-top: 16px; }
+.game-card .uid-row { margin-top: 14px; }
 
-.uid-label, .friend-number { width: 66px; flex-shrink: 0; color: var(--text-secondary); font-size: 13px; }
-
+.uid-label, .friend-number { width: 64px; flex-shrink: 0; color: var(--text-2); font-size: 13px; }
 .uid, .friend-value {
-    flex: 1;
-    color: var(--purple-light);
-    font-family: var(--mono);
-    font-size: 15px;
-    letter-spacing: 0.3px;
+    flex: 1; min-width: 0;
+    color: var(--lav);
+    font-family: var(--mono); font-size: 16px; font-weight: 500;
+    letter-spacing: 0.6px;
     word-break: break-all;
 }
-.friend-value.empty { color: var(--text-faint); font-family: inherit; font-size: 13.5px; }
-
-.friend-codes { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.friend-value.empty { color: var(--text-3); font-family: inherit; font-size: 13.5px; }
+.friend-codes { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 
 .copy-button {
     flex-shrink: 0;
     border: none;
-    padding: 9px 14px;
-    border-radius: 9px;
-    background: rgba(155, 123, 234, 0.12);
-    color: var(--purple-light);
-    font: inherit; font-size: 13.5px; font-weight: 600;
+    padding: 8px 14px;
+    background: rgba(184, 166, 255, 0.16);
+    color: var(--lav);
+    font: inherit; font-size: 13.5px; font-weight: 700;
+    clip-path: var(--chamfer-sm);
     cursor: pointer;
     transition: background .2s, transform .15s, color .2s;
 }
-.copy-button:hover { background: rgba(155, 123, 234, 0.23); }
+.copy-button:hover { background: rgba(184, 166, 255, 0.28); }
 .copy-button:active { transform: scale(0.93); }
-.copy-button.copied { background: rgba(104, 190, 143, 0.15); color: var(--green); }
-.copy-button.failed { background: rgba(240, 120, 140, 0.15); color: #ffb3c1; }
+.copy-button:focus-visible { outline-offset: -3px; }
+.copy-button.copied { background: rgba(141, 224, 174, 0.18); color: var(--green); }
+.copy-button.failed { background: rgba(240, 120, 140, 0.18); color: #ffb3c1; }
+
+.callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px;
+    font-size: 16px;
+}
+.callout .emoji { font-size: 22px; line-height: 1.4; }
 
 /* =====================================================
-   Footer
+   微交互 2：三角碎片爆散（JS 產生，見 burst()）
    ===================================================== */
-.footer { margin-top: 28px; text-align: center; color: var(--text-faint); font-size: 12.5px; }
+.shard {
+    position: fixed; z-index: 60;
+    pointer-events: none;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
 
-/* =====================================================
-   Mobile
-   ===================================================== */
-@media (max-width: 600px) {
-    body { padding: 26px 16px 24px; }
-    .hero { gap: 14px; }
-    .avatar { width: 72px; height: 72px; font-size: 36px; }
-    .hero h1 { font-size: 30px; }
-    .card { padding: 16px; }
-    .grid-2 { grid-template-columns: 1fr; }
-    .info dt { padding-right: 14px; }
-    .game-card { padding: 14px; }
-    .game-icon { width: 56px; height: 56px; border-radius: 14px; }
-    .game-info { margin-left: 13px; }
-    .uid-row, .friend-code { gap: 8px; padding: 10px; }
-    .uid-label, .friend-number { width: 52px; }
-    .copy-button { padding: 8px 10px; }
+/* 微交互 3：區塊進場（卡片由下方傾斜落位）。只在 JS 啟用時才隱藏，避免沒 JS 時看不到內容 */
+.js .reveal { opacity: 0; transform: translateY(22px) rotateX(10deg); transform-origin: 50% 100%; }
+.js .reveal.in {
+    opacity: 1; transform: none;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .3, 1);
+    transition-delay: var(--d, 0ms);
+}
+.js .game-card.reveal.in:hover { transform: translateY(-3px); transition-delay: 0ms; }
+
+.footer {
+    margin: 40px 0 28px;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 13px;
+    font-family: var(--font-game);
+    letter-spacing: 1px;
 }
 
 /* =====================================================
-   Desktop：撐滿畫面寬度，卡片排成兩欄
+   響應式
+   改動：明確分成三個斷點——手機（≤375 起跳）、平板（≥768）、桌面（≥1024）
    ===================================================== */
-@media (min-width: 1000px) {
-    body { padding: 50px 3vw 36px; }
-    .hero { gap: 26px; margin-bottom: 30px; }
-    .avatar { width: 110px; height: 110px; font-size: 54px; }
+
+/* 手機小螢幕（≤375px，例如 iPhone SE / mini） */
+@media (max-width: 375px) {
+    .container { padding: 0 12px; }
+    .hero-main { flex-direction: column; align-items: flex-start; }
+    .avatar-frame { width: 84px; height: 84px; }
+    .hero h1 { font-size: 30px; }
+    .hero .lead { font-size: 16px; }
+    .stat b { font-size: 24px; }
+    .facet { padding: 16px 14px; }
+    .section-head h2 { font-size: 24px; }
+    .info { grid-template-columns: 1fr; }
+    .info dt { padding-bottom: 0; border-bottom: none; }
+    .uid-row, .friend-code { gap: 8px; padding: 9px 10px; }
+    .uid-label, .friend-number { width: 48px; }
+    .uid, .friend-value { font-size: 15px; }
+    .copy-button { padding: 8px 10px; }
+    .nav a { padding: 8px 12px; font-size: 14px; }
+}
+
+/* 平板（≥768px）：兩欄卡片 */
+@media (min-width: 768px) {
+    .container { padding: 0 28px; }
+    .hero { padding: 48px 0 36px; }
+    .avatar-frame { width: 120px; height: 120px; }
     .hero h1 { font-size: 46px; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .grid.cols-2 > .full { grid-column: 1 / -1; }
+    .facet { padding: 22px 24px; }
+    .section { padding-top: 46px; }
+    .section-head h2 { font-size: 32px; }
+    .nav ul { justify-content: center; }
+}
 
-    .card { padding: 24px 26px; }
+/* 桌面（≥1024px）：Hero 左右排，加好友區維持「左邊 UID、右邊光遇」 */
+@media (min-width: 1024px) {
+    .container { padding: 0 3vw; }
+    .hero { grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px; padding: 64px 0 44px; }
+    .hero-main { gap: 26px; }
+    .avatar-frame { width: 140px; height: 140px; }
+    .hero h1 { font-size: 54px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat b { font-size: 34px; }
 
-    .page { grid-template-columns: 1fr 1fr; gap: 18px; }
-    .page.active { display: grid; }
-    .page > .grid-2 { display: contents; }   /* 裡面的兩張卡直接排進兩欄 */
-    .page > .callout,
-    .page > .cta,
-    .page > .photo,
-    .page > details,
-    .page > .full,
-    .page > #game-list { grid-column: 1 / -1; }
-
-    .photo { max-height: 80vh; object-fit: cover; }
-
-    /* 加好友：左邊原神＋星鐵＋星布谷地＋Discord，右邊光遇 */
-    #game-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 18px; align-items: start; }
+    #game-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 16px; align-items: start; }
     #game-list .game-card.tall { grid-column: 2; grid-row: 1 / span 4; }
 }
 
-/* 系統設定「減少動態效果」時關掉動畫 */
+/* 系統設定「減少動態效果」時關掉所有動畫與視差 */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
+<!-- 改動：低多邊形背景（由 JS 依視窗大小產生三角網格） -->
+<svg id="poly-bg" aria-hidden="true"></svg>
+
+<a class="skip" href="#about">跳到主要內容</a>
+
 <div class="container">
 
     <!-- =====================================================
-         Hero
+         ① Hero
          ===================================================== -->
-    <header class="hero">
-        <img class="avatar" src="images/avatar.jpg" width="96" height="96" alt="凜櫻雪的頭像">
-
+    <header class="hero" id="top">
         <div>
-            <div class="hero-label">PROFILE</div>
-            <h1>凜櫻雪</h1>
-            <p>可以叫我 凜醬／凜／雪，或自己取一個不帶貶意的稱呼</p>
+            <div class="hero-main">
+                <div class="avatar-frame">
+                    <img class="avatar" src="images/avatar.webp" width="140" height="140" alt="凜櫻雪的頭像" fetchpriority="high">
+                </div>
+                <div>
+                    <div class="label">Player Profile</div>
+                    <h1>凜櫻雪</h1>
+                    <div class="nick">可以叫我 凜醬／凜／雪，或自己取一個不帶貶意的稱呼</div>
+                </div>
+            </div>
+
+            <!-- 改動：原本只有稱呼，補一句把「玩過哪些遊戲」融進個性描述的開場白 -->
+            <p class="lead">提瓦特全圖 100% 的旅行者、星穹列車的開服乘客，也是在光遇雲端撿蠟燭的光之子。慢熟大 I 人，但電波對上就會變得很多話。</p>
+
             <div class="tags">
                 <span class="tag">女</span>
                 <span class="tag">20–25</span>
                 <span class="tag">INFP / INTP</span>
                 <span class="tag">慢熟大 I 人</span>
             </div>
+
+            <div class="actions">
+                <a class="cta" href="#contact" data-burst>加好友 →</a>
+                <a class="cta ghost" href="#about">認識我</a>
+            </div>
         </div>
+
+        <!-- 改動：新增像角色面板一樣的數值欄，資料都來自原本的內容 -->
+        <ul class="stats" aria-label="玩家數值">
+            <li class="stat facet"><b>5<small>年+</small></b><span>遊戲資歷（2021 起）</span></li>
+            <li class="stat facet"><b>100<small>%</small></b><span>原神全圖探索度</span></li>
+            <li class="stat facet"><b>12<small>翼</small></b><span>光遇兩隻號最高翼數</span></li>
+            <li class="stat facet"><b>4<small>款</small></b><span>目前常駐的遊戲</span></li>
+        </ul>
     </header>
 
-    <!-- =====================================================
-         分頁按鈕
-         ===================================================== -->
-    <nav class="tabs" id="tabs" role="tablist" aria-label="分頁">
-        <button class="tab" role="tab" data-page="home">首頁</button>
-        <button class="tab" role="tab" data-page="me">關於我</button>
-        <button class="tab" role="tab" data-page="genshin">原神</button>
-        <button class="tab" role="tab" data-page="hsr">星穹鐵道</button>
-        <button class="tab" role="tab" data-page="sky">光遇</button>
-        <button class="tab" role="tab" data-page="friend">加好友</button>
+    <!-- 改動：分頁按鈕 → 錨點導覽列（順序即五段式結構） -->
+    <nav class="nav" aria-label="區塊導覽">
+        <ul>
+            <li><a href="#top">首頁</a></li>
+            <li><a href="#about">關於我</a></li>
+            <li><a href="#journey">遊戲經歷</a></li>
+            <li><a href="#skills">技能成就</a></li>
+            <li><a href="#contact">加好友</a></li>
+        </ul>
     </nav>
 
+    <main>
 
     <!-- =====================================================
-         首頁
+         ② 關於我
+         改動：原本「首頁」和「關於我」有重複的資料與相處提醒，合併成一處。
          ===================================================== -->
-    <section class="page" id="page-home">
-
-        <div class="callout">
-            <span class="emoji">🌸</span>
-            <div>哈囉，這裡是 <b>凜櫻雪</b>。這份自介會慢慢更新，主要整理我的基本介紹、坑單、遊戲資訊和一些相處提醒。</div>
+    <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-head">
+            <div class="label">01 · About</div>
+            <h2 id="about-title">關於我</h2>
+            <p>慢熟但不是冷淡——有點像還沒刷好感度的 NPC，多聊幾句就會解鎖隱藏對話。</p>
         </div>
 
-        <div class="grid-2">
-            <div class="card">
-                <h2>💜 快速認識</h2>
+        <div class="grid cols-2">
+            <div class="card facet reveal">
+                <h3>📇 基本資料</h3>
                 <dl class="info">
-                    <dt>稱呼</dt><dd>凜櫻雪／凜醬／凜／雪</dd>
+                    <dt>名字</dt><dd>凜櫻雪</dd>
+                    <dt>可用稱呼</dt><dd>凜醬／凜／雪，或你自己取一個不帶貶意的稱呼</dd>
                     <dt>性別</dt><dd>女</dd>
-                    <dt>年齡</dt><dd>20–25，熟了再說準確數字</dd>
-                    <dt>MBTI</dt><dd>INFP or INTP，I＆P 基本確定</dd>
+                    <dt>年齡</dt><dd>20–25，熟了再讓你知道準確數字</dd>
+                    <dt>MBTI</dt><dd>INFP or INTP，總之 I 和 P 是確定的</dd>
+                    <dt>興趣</dt><dd>遊戲、二次元、聽音樂</dd>
                 </dl>
             </div>
 
-            <div class="card">
-                <h2>🤝 相處小提醒</h2>
-                <ul class="list">
-                    <li>慢熟，是個大 I 人，不太會主動和陌生人聊天，但電波對到會開始嗨。</li>
-                    <li>不喜歡和朋友起爭執，感覺快吵起來時可能會先閉嘴。</li>
-                    <li>追星相關我會自行避雷，不貼臉基本沒問題。</li>
-                    <li>語音的時候可能會不小心冒出髒話。</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="card full">
-            <h2>🎮 目前深坑</h2>
-            <div class="chips">
-                <span class="chip main">原神</span>
-                <span class="chip main">崩壞：星穹鐵道</span>
-                <span class="chip main">光遇</span>
-            </div>
-        </div>
-
-        <div class="card full">
-            <h2>✨ 分頁導覽</h2>
-            <div class="nav-grid">
-                <button class="nav-card" data-goto="me"><div class="t">🌸 關於我</div><div class="d">個性、雷點、坑單</div></button>
-                <button class="nav-card" data-goto="genshin"><div class="t">⚡ 原神</div><div class="d">帳號、推角、CP</div></button>
-                <button class="nav-card" data-goto="hsr"><div class="t">🌌 星穹鐵道</div><div class="d">帳號、限定角色、CP</div></button>
-                <button class="nav-card" data-goto="sky"><div class="t">🕯️ 光遇</div><div class="d">帳號、技能、上線時間</div></button>
-                <button class="nav-card" data-goto="friend"><div class="t">📌 加好友</div><div class="d">UID、好友碼、Discord 一鍵複製</div></button>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- =====================================================
-         關於我
-         ===================================================== -->
-    <section class="page" id="page-me">
-
-        <div class="callout">
-            <span class="emoji">🌸</span>
-            <div>這裡放比較私人的自介、坑單和相處提醒。慢熟但不是冷淡，熟起來可能會突然變得很多話。</div>
-        </div>
-
-        <div class="card">
-            <h2>📇 基本資料</h2>
-            <dl class="info">
-                <dt>名字</dt><dd>凜櫻雪</dd>
-                <dt>可用稱呼</dt><dd>凜醬／凜／雪，或你自己取一個不帶貶意的稱呼</dd>
-                <dt>性別</dt><dd>女</dd>
-                <dt>年齡</dt><dd>20–25，熟了再讓你知道準確數字</dd>
-                <dt>MBTI</dt><dd>INFP or INTP，總之 I 和 P 是確定的</dd>
-                <dt>興趣</dt><dd>遊戲、二次元、聽音樂</dd>
-            </dl>
-        </div>
-
-        <div class="card">
-            <h2>💭 喜好＆相處模式</h2>
-            <ul class="list">
-                <li>不太會和陌生人聊天（不是高冷 rrr），是個大 I 人，但電波有對到的話可能會嗨起來。</li>
-                <li>不喜歡跟朋友起爭執，感覺快吵起來時可能會先閉嘴。</li>
-                <li>重度沉迷 GL，偶爾吃 BG（米家的不吃 BG），不吃 BL。</li>
-                <li><s>是米家雷電大姐姐的狗</s></li>
-            </ul>
-        </div>
-
-        <div class="grid-2">
-            <div class="card">
-                <h2>🌙 我的個性</h2>
+            <div class="card facet reveal" style="--d:80ms">
+                <h3>🌙 我的個性</h3>
                 <div class="chips">
                     <span class="chip">自認隨和</span>
                     <span class="chip">對不熟的人偏被動</span>
@@ -538,10 +619,25 @@ s { color: var(--text-faint); }
                     <span class="chip">心情好時話很多</span>
                     <span class="chip">心情不好會自閉</span>
                 </div>
+
+                <h3 style="margin-top:18px">🤝 相處小提醒</h3>
+                <ul class="list">
+                    <li>不太會主動和陌生人聊天（不是高冷 rrr），但電波對到會開始嗨。</li>
+                    <li>不喜歡和朋友起爭執，感覺快吵起來時可能會先閉嘴。</li>
+                    <li>語音的時候可能會不小心冒出髒話。</li>
+                </ul>
             </div>
 
-            <div class="card">
-                <h2>⚠️ 我的雷點</h2>
+            <div class="card facet reveal">
+                <h3>💭 喜好</h3>
+                <ul class="list">
+                    <li>重度沉迷 GL，偶爾吃 BG（米家的不吃 BG），不吃 BL。</li>
+                    <li><s>是米家雷電大姐姐的狗</s></li>
+                </ul>
+            </div>
+
+            <div class="card facet reveal" style="--d:80ms">
+                <h3>⚠️ 我的雷點</h3>
                 <ul class="list">
                     <li>追星（我會自行避雷，別貼臉就行）</li>
                     <li>情緒勒索</li>
@@ -554,250 +650,280 @@ s { color: var(--text-faint); }
                 </ul>
                 <p class="muted small" style="margin-top:10px">剩下的可能我自己也還沒完全發現。</p>
             </div>
-        </div>
 
-        <div class="card full">
-            <h2>🎮 遊戲坑</h2>
-            <dl class="info">
-                <dt>深坑</dt><dd>原神、崩壞：星穹鐵道、光遇</dd>
-                <dt>退坑</dt><dd>鳴潮、絕區零、異環</dd>
-                <dt>曾經玩過</dt><dd>崩壞3、PUBG 手機版、特戰英豪，應該還有，只是沒列出來</dd>
-            </dl>
-        </div>
+            <div class="card facet full reveal">
+                <h3>📺 動漫坑</h3>
+                <p class="muted small" style="margin-bottom:14px">
+                    其實這一兩年主要都是在玩遊戲，也很少看了，幾乎是淡掉了，但曾經深坑過的姑且先放在深坑欄位吧，目前大概也就柯南會每年都去看劇場版了。
+                </p>
 
-        <div class="card full">
-            <h2>📺 動漫坑</h2>
-            <p class="muted small" style="margin-bottom:14px">
-                其實這一兩年主要都是在玩遊戲，也很少看了，幾乎是淡掉了，但曾經深坑過的姑且先放在深坑欄位吧，目前大概也就柯南會每年都去看劇場版了。
-            </p>
+                <div class="sub-label">深坑</div>
+                <dl class="info">
+                    <dt>名偵探柯南</dt><dd>主推灰原哀、萩原千速</dd>
+                    <dt>Re:從零開始的異世界生活</dt><dd>主推雷姆</dd>
+                    <dt>間諜家家酒</dt><dd>主推約兒</dd>
+                    <dt>葬送的芙莉蓮</dt><dd>主推費倫</dd>
+                    <dt>鬼滅之刃</dt><dd>主推蝴蝶忍</dd>
+                </dl>
 
-            <div class="sub-label">深坑</div>
-            <dl class="info">
-                <dt>名偵探柯南</dt><dd>主推灰原哀、萩原千速</dd>
-                <dt>Re:從零開始的異世界生活</dt><dd>主推雷姆</dd>
-                <dt>間諜家家酒</dt><dd>主推約兒</dd>
-                <dt>葬送的芙莉蓮</dt><dd>主推費倫</dd>
-                <dt>鬼滅之刃</dt><dd>主推蝴蝶忍</dd>
-            </dl>
-
-            <details style="margin-top:14px">
-                <summary>淺坑</summary>
-                <div class="body">
-                    <div class="chips">
-                        <span class="chip">歡迎來到實力至上主義的教室</span>
-                        <span class="chip">刀劍神域</span>
-                        <span class="chip">無職轉生</span>
-                        <span class="chip">關於我轉生變成史萊姆這檔事</span>
-                        <span class="chip">五等分的花嫁</span>
-                        <span class="chip">你的名字／天氣之子／鈴芽之旅</span>
-                        <span class="chip">莉可麗絲</span>
-                        <span class="chip">暗殺教室</span>
-                        <span class="chip">政宗君的復仇</span>
-                        <span class="chip">遊戲人生</span>
-                        <span class="chip">工作細胞</span>
-                        <span class="chip">青春豬頭少年不會夢到兔女郎學姐</span>
-                        <span class="chip">進擊的巨人</span>
+                <details style="margin-top:14px">
+                    <summary>淺坑</summary>
+                    <div class="body">
+                        <div class="chips">
+                            <span class="chip">歡迎來到實力至上主義的教室</span>
+                            <span class="chip">刀劍神域</span>
+                            <span class="chip">無職轉生</span>
+                            <span class="chip">關於我轉生變成史萊姆這檔事</span>
+                            <span class="chip">五等分的花嫁</span>
+                            <span class="chip">你的名字／天氣之子／鈴芽之旅</span>
+                            <span class="chip">莉可麗絲</span>
+                            <span class="chip">暗殺教室</span>
+                            <span class="chip">政宗君的復仇</span>
+                            <span class="chip">遊戲人生</span>
+                            <span class="chip">工作細胞</span>
+                            <span class="chip">青春豬頭少年不會夢到兔女郎學姐</span>
+                            <span class="chip">進擊的巨人</span>
+                        </div>
+                        <p class="muted small" style="margin-top:10px">應該還有，但目前想到的是這些。</p>
                     </div>
-                    <p class="muted small" style="margin-top:10px">應該還有，但目前想到的是這些。</p>
-                </div>
-            </details>
+                </details>
+
+                <details>
+                    <summary>🍃 非必要知道的小知識？</summary>
+                    <div class="body">
+                        <ul class="list">
+                            <li>家裡因為宗教的關係，我從小就吃素，但自從高中變成叛逆的孩子之後，只要不在爸媽的眼皮下，幾乎都是想吃啥就吃啥。所以跟我出門吃飯就隨便吃，不需要為了我去什麼素食餐廳，<s>我可能也不想吃</s>。但不喜歡吃辣（可以接受一點點辣）。</li>
+                            <li>是女同，目前喜歡年上大姊姊？爸媽都不太能接受同性戀，沒意外的話幾年內應該是不會跟他們出櫃。</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         ③ 遊戲經歷
+         改動：四個遊戲分頁合併成「存檔卡」，最上面先放整體坑單。
+         ===================================================== -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+        <div class="section-head">
+            <div class="label">02 · Journey</div>
+            <h2 id="journey-title">遊戲經歷</h2>
+            <p>從 2021 年在提瓦特醒來開始一路存檔到現在。下面是每個遊戲的存檔紀錄，UID 也可以直接在卡片裡複製。</p>
         </div>
 
-        <details>
-            <summary>🍃 非必要知道的小知識？</summary>
-            <div class="body">
-                <ul class="list">
-                    <li>家裡因為宗教的關係，我從小就吃素，但自從高中變成叛逆的孩子之後，只要不在爸媽的眼皮下，幾乎都是想吃啥就吃啥。所以跟我出門吃飯就隨便吃，不需要為了我去什麼素食餐廳，<s>我可能也不想吃</s>。但不喜歡吃辣（可以接受一點點辣）。</li>
-                    <li>是女同，目前喜歡年上大姊姊？爸媽都不太能接受同性戀，沒意外的話幾年內應該是不會跟他們出櫃。</li>
+        <div class="grid cols-2">
+            <div class="card facet full reveal">
+                <h3>🎮 坑單</h3>
+                <dl class="info">
+                    <dt>深坑</dt><dd>原神、崩壞：星穹鐵道、光遇</dd>
+                    <dt>新坑</dt><dd>星布谷地（介紹施工中）</dd>
+                    <dt>退坑</dt><dd>鳴潮、絕區零、異環</dd>
+                    <dt>曾經玩過</dt><dd>崩壞3、PUBG 手機版、特戰英豪，應該還有，只是沒列出來</dd>
+                </dl>
+            </div>
+
+            <!-- 原神 -->
+            <article class="card facet save-card reveal" id="genshin">
+                <div class="save-head">
+                    <span data-icon-of="genshin"></span>
+                    <div>
+                        <h3>原神</h3>
+                        <div class="save-meta">SINCE 2021.04 · 探索度 100%</div>
+                    </div>
+                </div>
+                <div class="sub-label">主推</div>
+                <div class="chips"><span class="chip main">雷電影</span></div>
+                <div class="sub-label">副推</div>
+                <div class="chips">
+                    <span class="chip">八重神子</span>
+                    <span class="chip">阿蕾奇諾</span>
+                    <span class="chip">克洛琳德</span>
+                    <span class="chip">茲白</span>
+                    <span class="chip">瑪薇卡</span>
+                    <span class="chip">哥倫比婭</span>
+                    <span class="chip">桑多涅</span>
+                </div>
+                <div class="sub-label">CP＆偏好</div>
+                <p>主要吃 <b>鳴神組</b> ＆ <b>少偶</b>。鳴神組攻受無所謂，少偶大部分吃少女攻；這兩對都不拆。</p>
+                <p class="muted">其他百合只要官方賣得明顯基本都吃。</p>
+                <div class="uid-row" data-uid-of="genshin"></div>
+            </article>
+
+            <!-- 崩壞：星穹鐵道 -->
+            <article class="card facet save-card reveal" id="hsr" style="--d:80ms">
+                <div class="save-head">
+                    <span data-icon-of="hsr"></span>
+                    <div>
+                        <h3>崩壞：星穹鐵道</h3>
+                        <div class="save-meta">開服玩家 · 支援 黃泉／長夜月／緋英</div>
+                    </div>
+                </div>
+                <div class="sub-label">主推</div>
+                <div class="chips">
+                    <span class="chip main">黃泉</span>
+                    <span class="chip main">塞飛兒</span>
+                </div>
+                <div class="sub-label">副推</div>
+                <div class="chips">
+                    <span class="chip">翡翠</span>
+                    <span class="chip">卡芙卡</span>
+                    <span class="chip">飛霄</span>
+                    <span class="chip">阿格萊雅</span>
+                    <span class="chip">爻光</span>
+                    <span class="chip">緋英</span>
+                    <span class="chip">姬子</span>
+                </div>
+                <div class="sub-label">CP＆偏好</div>
+                <p>主要吃 <b>織竊</b>。只吃阿雅攻，不接受逆＆拆。</p>
+                <p class="muted">其他 CP 像是海刻、芙姬也都吃，只是比較少。</p>
+
+                <!-- 改動：限定角色清單很長，收進折疊區，卡片高度和原神卡比較接近 -->
+                <details style="margin-top:14px">
+                    <summary>✨ 目前有的限定角色</summary>
+                    <div class="body">
+                        <p class="muted small" style="margin-bottom:10px">未標示一律 0+0。</p>
+                        <div class="chips" id="hsr-chars"></div>
+                    </div>
+                </details>
+                <div class="uid-row" data-uid-of="hsr"></div>
+            </article>
+
+            <!-- 光遇 -->
+            <article class="card facet save-card reveal" id="sky">
+                <div class="save-head">
+                    <span data-icon-of="sky"></span>
+                    <div>
+                        <h3>Sky 光遇</h3>
+                        <div class="save-meta">SINCE 2021.10 · 兩隻主號 12 翼</div>
+                    </div>
+                </div>
+
+                <!-- 改動：入坑／退坑／回坑原本是一長串文字，改成時間軸 -->
+                <ol class="timeline" aria-label="光遇入坑紀錄">
+                    <li class="on"><b>2021.10</b>入坑</li>
+                    <li><b>2023.09</b>退坑</li>
+                    <li class="on"><b>2025.08</b>回坑</li>
+                    <li><b>2025.10</b>退坑</li>
+                    <li class="on"><b>2026.06</b>回坑</li>
+                </ol>
+
+                <dl class="info" style="margin-top:8px">
+                    <dt>備註</dt><dd>凜櫻雪</dd>
+                    <dt>帳號</dt><dd>主要玩兩隻號，另有一隻無翼和三隻小號</dd>
+                    <dt>翼數</dt><dd>兩隻號最高 12 翼，大約 210–220</dd>
+                    <dt>身高</dt><dd>兩隻號目前都是 1 號</dd>
+                    <dt>畢業季節</dt><dd>飛翔只有一隻號有季卡。深淵到歐若拉／雙星畢業，梵谷正在努力。</dd>
+                    <dt>常駐髮型</dt><dd>杏花，偶爾也會換換其他的</dd>
+                    <dt>友圈</dt><dd>3 個現友，其中 1 個不常上，另有 3～5 個網友</dd>
+                </dl>
+
+                <div class="sub-label" style="margin-top:14px">🕒 上線時間＆跑圖習慣</div>
+                <p>通常 <b>下午＆晚上</b> 上線。沒什麼事的話幾乎都是刷新開始跑，多半是吃海膽、聖島、雨林前半、吃饅頭、3 個試煉，這樣大概可以 15 蠟。</p>
+                <p class="muted">歡迎蹭圖？但我通常只跑以上地點和每日任務，大蠟圖看心情。缺心也可以找我互心 🤝</p>
+            </article>
+
+            <!-- 星布谷地 -->
+            <article class="card facet save-card reveal" id="starvalley" style="--d:80ms">
+                <div class="save-head">
+                    <span data-icon-of="starvalley"></span>
+                    <div>
+                        <h3>星布谷地</h3>
+                        <div class="save-meta">NEW · 新坑</div>
+                    </div>
+                </div>
+                <!-- 自介之後再寫：寫好後把這個 .wip 區塊換成內容即可 -->
+                <div class="wip">🚧 介紹施工中，之後再補上～</div>
+                <div class="uid-row" data-uid-of="starvalley"></div>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         ④ 技能成就（作品集）
+         改動：原本散落在光遇頁的技能、各遊戲的里程碑，集中成一區；
+         光遇截圖當作「作品集」展示。
+         ===================================================== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head">
+            <div class="label">03 · Skills</div>
+            <h2 id="skills-title">技能成就</h2>
+            <p>玩久了練出來的一些手感，和一點點可以拿出來炫耀的存檔。</p>
+        </div>
+
+        <div class="grid cols-2">
+            <div class="card facet reveal">
+                <h3>🪽 光遇技能樹</h3>
+                <ul class="skill-list">
+                    <li><span class="gem"></span>暴風眼一二段直飛</li>
+                    <li><span class="gem"></span>土／風／火試煉速通</li>
+                    <li><span class="gem"></span>馴龍</li>
+                    <li><span class="gem"></span>幾乎全圖金人<small>少數幾個還不熟</small></li>
+                    <li><span class="gem"></span>水試煉捷徑<small>練習中</small></li>
+                </ul>
+                <p class="muted small" style="margin-top:12px">
+                    金人因為中間退坑過，有幾個還不太熟。風試煉主要是兩隻號背背飛上去；風試煉想吃大蠟拿小金人需要解傳送，不然單人速通風試煉還不太熟練。
+                </p>
+            </div>
+
+            <div class="card facet reveal" style="--d:80ms">
+                <h3>🏆 成就紀錄</h3>
+                <ul class="skill-list">
+                    <li><span class="gem"></span>原神全圖探索度 100%</li>
+                    <li><span class="gem"></span>星穹鐵道開服至今，黃泉 6+1</li>
+                    <li><span class="gem"></span>光遇兩隻號 12 翼</li>
+                    <li><span class="gem"></span>光遇季節：深淵到歐若拉／雙星畢業</li>
+                    <li><span class="gem"></span>光遇每日路線約 15 蠟</li>
                 </ul>
             </div>
-        </details>
+
+            <figure class="full reveal">
+                <!-- 改動：JPEG → WebP，並用 srcset 讓手機只載 800px 版本（約 40KB）；loading="lazy" 延後載入 -->
+                <img class="photo"
+                     src="images/sky.webp"
+                     srcset="images/sky-800.webp 800w, images/sky.webp 1600w"
+                     sizes="(min-width: 1024px) 94vw, 100vw"
+                     width="1600" height="1200"
+                     alt="光遇截圖：兩隻穿著藍色披風的光之子躺在草地上"
+                     loading="lazy" decoding="async">
+                <figcaption>📸 存檔截圖：兩隻號在草地上發呆。</figcaption>
+            </figure>
+        </div>
     </section>
 
 
     <!-- =====================================================
-         原神
+         ⑤ 加好友（原本的遊戲 ID 功能）
          ===================================================== -->
-    <section class="page" id="page-genshin">
-
-        <div class="callout">
-            <span class="emoji">⚡</span>
-            <div>2021 年 4 月入坑，探索度目前全圖 100%。</div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="section-head">
+            <div class="label">04 · Contact</div>
+            <h2 id="contact-title">加好友</h2>
+            <p>點「複製」就能直接複製 UID／好友碼／Discord。光遇好友碼不定時更新。</p>
         </div>
-
-        <div class="card">
-            <h2>📇 帳號資訊</h2>
-            <dl class="info">
-                <dt>名字</dt><dd>凜櫻雪</dd>
-                <dt>入坑時間</dt><dd>2021 年 4 月</dd>
-                <dt>探索度</dt><dd>全圖 100%</dd>
-            </dl>
-            <div class="uid-row" data-uid-of="genshin"></div>
-        </div>
-
-        <div class="card">
-            <h2>💜 推角</h2>
-            <div class="sub-label">主推</div>
-            <div class="chips"><span class="chip main">雷電影</span></div>
-            <div class="sub-label">副推</div>
-            <div class="chips">
-                <span class="chip">八重神子</span>
-                <span class="chip">阿蕾奇諾</span>
-                <span class="chip">克洛琳德</span>
-                <span class="chip">茲白</span>
-                <span class="chip">瑪薇卡</span>
-                <span class="chip">哥倫比婭</span>
-                <span class="chip">桑多涅</span>
-            </div>
-        </div>
-
-        <div class="card full">
-            <h2>💫 CP＆偏好</h2>
-            <p>主要吃 <b>鳴神組</b> ＆ <b>少偶</b>。鳴神組攻受無所謂，少偶大部分吃少女攻；這兩對都不拆。</p>
-            <p class="muted">其他百合只要官方賣得明顯基本都吃。</p>
-        </div>
-
-        <button class="cta" data-goto="friend">加好友 →</button>
+        <div id="game-list"></div>
     </section>
 
+    </main>
 
-    <!-- =====================================================
-         崩壞：星穹鐵道
-         ===================================================== -->
-    <section class="page" id="page-hsr">
-
-        <div class="callout">
-            <span class="emoji">🌌</span>
-            <div>開服玩家，這頁主要記錄帳號、限定角色、支援角與推角 CP。</div>
-        </div>
-
-        <div class="card">
-            <h2>📇 帳號資訊</h2>
-            <dl class="info">
-                <dt>名字</dt><dd>凜櫻雪</dd>
-                <dt>入坑時間</dt><dd>開服玩家</dd>
-                <dt>支援角色</dt><dd>黃泉／長夜月／緋英</dd>
-            </dl>
-            <div class="uid-row" data-uid-of="hsr"></div>
-        </div>
-
-        <div class="card">
-            <h2>💜 推角</h2>
-            <div class="sub-label">主推</div>
-            <div class="chips">
-                <span class="chip main">黃泉</span>
-                <span class="chip main">塞飛兒</span>
-            </div>
-            <div class="sub-label">副推</div>
-            <div class="chips">
-                <span class="chip">翡翠</span>
-                <span class="chip">卡芙卡</span>
-                <span class="chip">飛霄</span>
-                <span class="chip">阿格萊雅</span>
-                <span class="chip">爻光</span>
-                <span class="chip">緋英</span>
-                <span class="chip">姬子</span>
-            </div>
-        </div>
-
-        <div class="card full">
-            <h2>✨ 目前有的限定角色</h2>
-            <p class="muted small" style="margin-bottom:12px">未標示一律 0+0。</p>
-            <div class="chips" id="hsr-chars"></div>
-        </div>
-
-        <div class="card full">
-            <h2>💫 CP＆偏好</h2>
-            <p>主要吃 <b>織竊</b>。只吃阿雅攻，不接受逆＆拆。</p>
-            <p class="muted">其他 CP 像是海刻、芙姬也都吃，只是比較少。</p>
-        </div>
-
-        <button class="cta" data-goto="friend">加好友 →</button>
-    </section>
-
-
-    <!-- =====================================================
-         光遇
-         ===================================================== -->
-    <section class="page" id="page-sky">
-
-        <div class="callout">
-            <span class="emoji">🕯️</span>
-            <div>2021 年 10 月入坑，中間退坑又回坑，目前上線主要吃海膽＋饅頭和日任，有空就會去找小黑玩或者掛機。</div>
-        </div>
-
-        <div class="card">
-            <h2>📇 帳號資訊</h2>
-            <dl class="info">
-                <dt>備註</dt><dd>凜櫻雪</dd>
-                <dt>入坑／回坑</dt><dd>2021.10 入坑；2023.9 退坑；2025.8 回坑；2025.10 退坑；2026.6 回坑</dd>
-                <dt>帳號狀態</dt><dd>主要玩兩隻號，另有一隻無翼和三隻小號</dd>
-                <dt>翼數</dt><dd>目前兩隻號最高 12 翼，大約 210–220</dd>
-                <dt>身高</dt><dd>兩隻號目前都是 1 號</dd>
-            </dl>
-            <p class="muted small" style="margin-top:12px">🤝 缺心可以找我互心。</p>
-        </div>
-
-        <div class="card">
-            <h2>📋 進度＆常用資訊</h2>
-            <dl class="info">
-                <dt>畢業季節</dt><dd>飛翔只有一隻號有季卡。深淵到歐若拉／雙星畢業，梵谷正在努力。</dd>
-                <dt>常駐髮型</dt><dd>杏花，偶爾也會換換其他的</dd>
-                <dt>友圈</dt><dd>3 個現友，其中 1 個不常上，另有 3～5 個網友</dd>
-            </dl>
-        </div>
-
-        <div class="card">
-            <h2>🪽 技能</h2>
-            <div class="chips">
-                <span class="chip">暴風眼一二段直飛</span>
-                <span class="chip">土／風／火試煉速通</span>
-                <span class="chip">馴龍</span>
-                <span class="chip">幾乎全圖金人</span>
-            </div>
-            <p class="muted small" style="margin-top:12px">
-                金人因為中間退坑過，有幾個還不太熟。水試煉目前正在練習走捷徑。風試煉主要是兩隻號背背飛上去；風試煉想吃大蠟拿小金人需要解傳送，不然單人速通風試煉還不太熟練。
-            </p>
-        </div>
-
-        <div class="card">
-            <h2>🕒 上線時間＆跑圖習慣</h2>
-            <p>通常 <b>下午＆晚上</b> 上線。沒什麼事的話幾乎都是刷新開始跑，多半是吃海膽、聖島、雨林前半、吃饅頭、3 個試煉，這樣大概可以 15 蠟。</p>
-            <p class="muted">歡迎蹭圖？但我通常只跑以上地點和每日任務，大蠟圖看心情。</p>
-        </div>
-
-        <img class="photo" src="images/sky.jpeg" width="1600" height="1200" alt="光遇截圖：兩隻穿著藍色披風的光之子躺在草地上" loading="lazy" decoding="async">
-
-        <button class="cta" data-goto="friend">加好友 →</button>
-    </section>
-
-
-    <!-- =====================================================
-         加好友（原本的遊戲 ID 功能）
-         ===================================================== -->
-    <section class="page" id="page-friend">
-        <div class="callout">
-            <span class="emoji">📌</span>
-            <div>點「複製」就能直接複製 UID／好友碼／Discord。光遇好友碼不定時更新。</div>
-        </div>
-        <main id="game-list"></main>
-    </section>
-
-
-    <div class="footer">凜櫻雪｜自介 · 緩慢更新中</div>
+    <div class="footer">凜櫻雪 · PLAYER PROFILE · 緩慢更新中</div>
 </div>
 
 
 <script>
+document.documentElement.classList.add("js");
+
 /* =========================================================
    ★★★★★ GAME DATA ★★★★★
    之後你主要只需要修改這裡。
 
-   UID 只要改這裡，「原神」「星穹鐵道」分頁和「加好友」會一起更新。
+   UID 只要改這裡，「遊戲經歷」的存檔卡和「加好友」會一起更新。
 
    icon：
      Emoji：   icon: "🎮"
-     圖片：    icon: "images/genshin.png" 或 https:// 網址
+     圖片：    icon: "images/xxx.webp" 或 https:// 網址
    emoji：圖片載入失敗時改顯示的 emoji
    ========================================================= */
 const games = [
@@ -870,13 +996,16 @@ const hsrCharacters = [
     ["千冶刃", ""], ["姬子 啟行", ""]
 ];
 
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 
 /* =========================================================
    產生畫面
    ========================================================= */
 function createIcon(game) {
     if (/^(https?:\/\/|images\/)/.test(game.icon)) {
-        return `<img class="game-icon" src="${game.icon}" alt="${game.name}" loading="lazy" referrerpolicy="no-referrer" data-emoji="${game.emoji || "🎮"}">`;
+        // 改動：補上寬高（避免版面跳動）與 decoding="async"；loading="lazy" 保留
+        return `<img class="game-icon" src="${game.icon}" alt="${game.name}" width="60" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="${game.emoji || "🎮"}">`;
     }
     return `<div class="game-icon emoji-icon">${game.icon}</div>`;
 }
@@ -913,39 +1042,43 @@ function createGameHeader(game) {
         </div>`;
 }
 
-function createUIDCard(game) {
+function createUIDCard(game, i) {
     return `
-        <section class="game-card">
+        <section class="game-card facet reveal" style="--d:${i * 60}ms">
             ${createGameHeader(game)}
             <div class="uid-row">${createUIDRow(game)}</div>
         </section>`;
 }
 
-function createSkyCard(game) {
-    const codesHTML = skyCodes.map((code, i) => {
+function createSkyCard(game, i) {
+    const codesHTML = skyCodes.map((code, n) => {
         const empty = code.trim() === "";
         return `
             <div class="friend-code">
-                <div class="friend-number">好友 ${String(i + 1).padStart(2, "0")}</div>
+                <div class="friend-number">好友 ${String(n + 1).padStart(2, "0")}</div>
                 <div class="friend-value ${empty ? "empty" : ""}">${empty ? "尚未設定" : code}</div>
                 ${empty ? "" : createCopyButton(code)}
             </div>`;
     }).join("");
 
     return `
-        <section class="game-card tall">
+        <section class="game-card facet tall reveal" style="--d:${i * 60}ms">
             ${createGameHeader(game)}
             <div class="friend-codes">${codesHTML}</div>
         </section>`;
 }
 
 document.getElementById("game-list").innerHTML =
-    games.map(g => g.skyCodes ? createSkyCard(g) : createUIDCard(g)).join("");
+    games.map((g, i) => g.skyCodes ? createSkyCard(g, i) : createUIDCard(g, i)).join("");
 
-// 各遊戲分頁裡的 UID 列，也從 games 讀取
+// 存檔卡裡的 UID 列和圖示，也從 games 讀取
 document.querySelectorAll("[data-uid-of]").forEach(row => {
     const game = games.find(g => g.key === row.dataset.uidOf);
     if (game) row.innerHTML = createUIDRow(game);
+});
+document.querySelectorAll("[data-icon-of]").forEach(el => {
+    const game = games.find(g => g.key === el.dataset.iconOf);
+    if (game) el.outerHTML = createIcon(game);
 });
 
 document.getElementById("hsr-chars").innerHTML =
@@ -955,46 +1088,168 @@ document.getElementById("hsr-chars").innerHTML =
 
 
 /* =========================================================
-   分頁切換（網址 #me、#sky 之類可以直接分享）
+   低多邊形背景
+   改動：新增。把視窗切成網格，每格的頂點隨機偏移後拆成兩個三角形，
+   依位置從左上（亮）到右下（暗）上色，少數三角形帶一點青／粉色當點綴。
+   用固定亂數種子，所以每次開啟形狀都一樣，不會閃爍。
    ========================================================= */
-const pages = ["home", "me", "genshin", "hsr", "sky", "friend"];
+function seeded(seed) {
+    return () => {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
 
-const tabsEl = document.getElementById("tabs");
+function drawPolyBg() {
+    const svg = document.getElementById("poly-bg");
+    const w = innerWidth + 80, h = innerHeight + 80;
+    const cell = innerWidth < 768 ? 95 : 140;
+    const cols = Math.ceil(w / cell) + 1, rows = Math.ceil(h / cell) + 1;
+    const rand = seeded(626);
 
-function showPage(name, scroll) {
-    if (!pages.includes(name)) name = "home";
-    document.querySelectorAll(".page").forEach(p =>
-        p.classList.toggle("active", p.id === "page-" + name));
-    document.querySelectorAll(".tab").forEach(t => {
-        const on = t.dataset.page === name;
-        t.classList.toggle("active", on);
-        t.setAttribute("aria-selected", on);
-        // 只橫向捲動分頁列，不會讓整頁跳動
-        if (on) tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
-    });
-    // 已經往下捲的話，回到分頁開頭，避免停在新分頁的中間或空白處
-    // （分頁列是 sticky，對它 scrollIntoView 沒效果，所以直接算新分頁的位置）
-    if (scroll) {
-        const page = document.getElementById("page-" + name);
-        const y = page.getBoundingClientRect().top + window.scrollY - tabsEl.offsetHeight - 18;
-        if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
+    // 頂點（邊界上的點不偏移，避免露出邊緣）
+    const pts = [];
+    for (let y = 0; y <= rows; y++) {
+        pts.push([]);
+        for (let x = 0; x <= cols; x++) {
+            const edge = x === 0 || y === 0 || x === cols || y === rows;
+            pts[y].push([
+                x * cell + (edge ? 0 : (rand() - 0.5) * cell * 0.7),
+                y * cell + (edge ? 0 : (rand() - 0.5) * cell * 0.7)
+            ]);
+        }
+    }
+
+    const dark = [14, 10, 27], light = [43, 32, 78];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    let out = "";
+
+    const tri = (a, b, c) => {
+        const cx = (a[0] + b[0] + c[0]) / 3, cy = (a[1] + b[1] + c[1]) / 3;
+        let t = 1 - (cx / w * 0.45 + cy / h * 0.55) + (rand() - 0.5) * 0.22;
+        t = Math.max(0, Math.min(1, t)) * 0.75;
+        let fill = `rgb(${mix(dark, light, t)})`;
+        const r = rand();
+        if (r < 0.035) fill = "rgba(127,224,208,0.10)";       // 冰晶青點綴
+        else if (r < 0.06) fill = "rgba(245,168,201,0.09)";   // 櫻花粉點綴
+        out += `<polygon points="${a} ${b} ${c}" fill="${fill}" stroke="${fill}" stroke-width="0.6"/>`;
+    };
+
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+            const p = pts[y][x], q = pts[y][x + 1], r = pts[y + 1][x], s = pts[y + 1][x + 1];
+            // 對角線方向交錯，看起來比較不像規則網格
+            if ((x + y) % 2) { tri(p, q, s); tri(p, s, r); }
+            else { tri(p, q, r); tri(q, s, r); }
+        }
+    }
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    // 先鋪一層底色，點綴用的半透明三角形才不會透出空白
+    svg.innerHTML = `<rect width="${w}" height="${h}" fill="#110d1f"/>` + out;
+}
+
+drawPolyBg();
+let resizeTimer;
+addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawPolyBg, 200);
+});
+
+/* 微交互 4：背景視差——滑鼠移動時，背景往反方向微微平移（最多 14px） */
+if (!reduceMotion && matchMedia("(pointer: fine)").matches) {
+    const bg = document.getElementById("poly-bg");
+    let raf = 0;
+    addEventListener("pointermove", e => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+            const dx = (e.clientX / innerWidth - 0.5) * -28;
+            const dy = (e.clientY / innerHeight - 0.5) * -28;
+            bg.style.transform = `translate(${dx}px, ${dy}px)`;
+            raf = 0;
+        });
+    }, { passive: true });
+}
+
+
+/* =========================================================
+   微交互 2：三角碎片爆散
+   點「複製」成功或主要按鈕時，從按鈕中心噴出幾片彩色三角形，
+   用 Web Animations API 做動畫，結束後自動移除元素。
+   ========================================================= */
+function burst(el) {
+    if (reduceMotion) return;
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const colors = ["#b8a6ff", "#f5a8c9", "#7fe0d0", "#ffffff"];
+    for (let i = 0; i < 12; i++) {
+        const s = document.createElement("span");
+        const size = 6 + Math.random() * 8;
+        s.className = "shard";
+        s.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${colors[i % colors.length]}`;
+        document.body.appendChild(s);
+        const angle = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
+        const dist = 34 + Math.random() * 46;
+        s.animate([
+            { transform: "translate(-50%, -50%) rotate(0deg) scale(1)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) rotate(${Math.random() * 540 - 270}deg) scale(.3)`, opacity: 0 }
+        ], { duration: 600 + Math.random() * 300, easing: "cubic-bezier(.2,.7,.3,1)" })
+            .onfinish = () => s.remove();
     }
 }
 
 document.addEventListener("click", e => {
-    const btn = e.target.closest("[data-page], [data-goto]");
-    if (!btn) return;
-    const name = btn.dataset.page || btn.dataset.goto;
-    history.replaceState(null, "", "#" + name);
-    showPage(name, true);
+    const b = e.target.closest("[data-burst]");
+    if (b) burst(b);
 });
 
-const updateStuck = () => tabsEl.classList.toggle("stuck", tabsEl.getBoundingClientRect().top < 1);
-window.addEventListener("scroll", updateStuck, { passive: true });
-updateStuck();
 
-window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
-showPage(location.hash.slice(1));
+/* =========================================================
+   微交互 3：區塊進場
+   卡片捲進畫面時才加上 .in，觸發 CSS 的傾斜落位動畫。
+   ========================================================= */
+if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+            if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+
+
+/* =========================================================
+   導覽列：捲到哪個區塊就亮哪個（scrollspy）
+   改動：取代原本的分頁切換。
+   ========================================================= */
+const navLinks = [...document.querySelectorAll(".nav a")];
+const navList = document.querySelector(".nav ul");
+
+function setCurrent(id) {
+    navLinks.forEach(a => {
+        const on = a.getAttribute("href") === "#" + id;
+        a.setAttribute("aria-current", on);
+        // 手機上導覽列可橫向捲動，讓目前的項目保持在可見範圍
+        if (on) navList.scrollTo({ left: a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+}
+
+const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) setCurrent(en.target.id); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["top", "about", "journey", "skills", "contact"].forEach(id => spy.observe(document.getElementById(id)));
+
+/* 舊網址相容：以前分享出去的 #home、#me、#friend 等，自動對應到新區塊 */
+const oldHash = { home: "top", me: "about", friend: "contact" };
+const h = location.hash.slice(1);
+if (oldHash[h]) {
+    history.replaceState(null, "", "#" + oldHash[h]);
+    document.getElementById(oldHash[h]).scrollIntoView();
+}
 
 
 /* =========================================================
@@ -1020,6 +1275,7 @@ document.addEventListener("click", async e => {
         ta.remove();
     }
 
+    if (ok) burst(button);   // 改動：複製成功時加上碎片爆散回饋
     button.textContent = ok ? "✓ 已複製" : "請長按複製";
     button.classList.remove("copied", "failed");
     button.classList.add(ok ? "copied" : "failed");
