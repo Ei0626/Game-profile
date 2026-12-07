@@ -393,9 +393,9 @@ s { color: var(--text-faint); }
 
     .photo { max-height: 80vh; object-fit: cover; }
 
-    /* 加好友：左邊原神＋星鐵，右邊光遇 */
-    #game-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 18px; align-items: start; }
-    #game-list .game-card.tall { grid-column: 2; grid-row: 1 / span 3; }
+    /* 加好友：左邊原神＋星鐵＋星布谷地＋Discord，右邊光遇 */
+    #game-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 18px; align-items: start; }
+    #game-list .game-card.tall { grid-column: 2; grid-row: 1 / span 4; }
 }
 
 /* 系統設定「減少動態效果」時關掉動畫 */
@@ -816,6 +816,14 @@ const games = [
         id: "800339172",
         emoji: "🌌",
         icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNshqRLiWcJOVpRIq6GcwBbWT6jxIgFt2X3ogaJ_5R7Q&s=10"
+    },
+    {
+        key: "starvalley",
+        name: "星布谷地",
+        type: "UID",
+        id: "800005948",
+        emoji: "🐑",
+        icon: "images/star-valley.webp"
     },
     {
         key: "discord",
