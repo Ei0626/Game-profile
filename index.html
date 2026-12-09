@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>凜櫻雪｜自介</title>
 <!-- 改動：描述補上星布谷地，並改成五段式的說法 -->
-<meta name="description" content="凜櫻雪的玩家自介：關於我、原神／星穹鐵道／光遇／星布谷地的遊戲經歷、成就紀錄與加好友資訊。">
+<meta name="description" content="凜櫻雪的玩家自介：關於我、原神／星穹鐵道／光遇／星布谷地的遊戲經歷與加好友資訊。">
 <meta name="theme-color" content="#110d1f">
 <link rel="icon" href="images/avatar.webp" type="image/webp">
 
 <!-- 分享到 Discord / LINE 時的預覽（og:image 保留 JPEG，部分 App 的預覽不支援 WebP） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="凜櫻雪｜自介">
-<meta property="og:description" content="關於我、遊戲經歷、成就紀錄，以及 UID／好友碼一鍵複製。">
+<meta property="og:description" content="關於我、遊戲經歷，以及 UID／好友碼一鍵複製。">
 <meta property="og:image" content="https://ei0626.github.io/Game-profile/images/sky.jpeg">
 
 <!-- 改動：新增遊戲感字體 Chakra Petch（稜角造型，呼應低多邊形）。
@@ -215,6 +215,25 @@ body {
     color: var(--lav);
     clip-path: var(--chamfer-sm);
 }
+
+/* 近況：綠點＝正在玩／期待中，灰點＝半退坑 */
+.now {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.24);
+    clip-path: var(--chamfer-sm);
+    max-width: 40em;
+}
+.now ul { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.now li { position: relative; padding-left: 18px; font-size: 15.5px; }
+.now li::before {
+    content: ""; position: absolute; left: 2px; top: .62em;
+    width: 8px; height: 8px;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.now li.hot::before { background: var(--green); }
+.now li.off::before { background: var(--text-3); }
+.now b { color: var(--lav); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
@@ -485,6 +504,13 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
     .nav a { padding: 8px 12px; font-size: 14px; }
 }
 
+/* 手機（<768px）：導覽四個按鈕平均分配寬度，不用橫向滑動 */
+@media (max-width: 767px) {
+    .nav ul { gap: 4px; }
+    .nav li { flex: 1; }
+    .nav a { text-align: center; padding: 8px 6px; }
+}
+
 /* 平板（≥768px）：兩欄卡片 */
 @media (min-width: 768px) {
     .container { padding: 0 28px; }
@@ -548,7 +574,17 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
             </div>
 
             <!-- 改動：原本只有稱呼，補一句把「玩過哪些遊戲」融進個性描述的開場白 -->
-            <p class="lead">提瓦特全圖 100% 的旅行者、星穹列車的開服乘客，最近在星布谷地開了新坑；也曾經是在光遇雲端撿蠟燭的光之子。慢熟大 I 人，但電波對上就會變得很多話。</p>
+            <p class="lead">提瓦特全圖 100% 的旅行者、星穹列車的開服乘客，也曾在光遇的雲端撿過蠟燭。慢熟大 I 人，但電波對上就會變得很多話。</p>
+
+            <!-- 改動：新增「近況」，之後換遊戲只要改這裡 -->
+            <div class="now">
+                <div class="label">Now Playing · 近況</div>
+                <ul>
+                    <li class="hot">最近沉迷 <b>星布谷地</b>（有玩過三測）</li>
+                    <li class="hot">有抽到 <b>崩壞：因緣精靈</b> 三測資格</li>
+                    <li class="off"><b>光遇</b> 算是退坑，但偶爾會上去看看</li>
+                </ul>
+            </div>
 
             <div class="tags">
                 <span class="tag">女</span>
@@ -572,14 +608,13 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
         </ul>
     </header>
 
-    <!-- 改動：分頁按鈕 → 錨點導覽列（順序即五段式結構） -->
+    <!-- 分頁按鈕 → 錨點導覽列（成就紀錄區已刪除，剩四段） -->
     <nav class="nav" aria-label="區塊導覽">
         <ul>
             <li><a href="#top">首頁</a></li>
             <li><a href="#about">關於我</a></li>
             <li><a href="#journey">遊戲經歷</a></li>
-            <li><a href="#achievements">成就紀錄</a></li>
-            <li><a href="#contact">加好友</a></li>
+                        <li><a href="#contact">加好友</a></li>
         </ul>
     </nav>
 
@@ -718,8 +753,9 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
                 <h3>🎮 坑單</h3>
                 <dl class="info">
                     <dt>深坑</dt><dd>原神、崩壞：星穹鐵道</dd>
-                    <dt>新坑</dt><dd>星布谷地（介紹施工中）</dd>
-                    <dt>退坑</dt><dd>光遇、鳴潮、絕區零、異環</dd>
+                    <dt>新坑</dt><dd>星布谷地（有玩過三測，介紹施工中）</dd>
+                    <dt>等待中</dt><dd>崩壞：因緣精靈（有抽到三測資格）</dd>
+                    <dt>退坑</dt><dd>光遇（偶爾會上去看看）、鳴潮、絕區零、異環</dd>
                     <dt>曾經玩過</dt><dd>崩壞3、PUBG 手機版、特戰英豪，應該還有，只是沒列出來</dd>
                 </dl>
             </div>
@@ -796,7 +832,7 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
                     <span data-icon-of="sky"></span>
                     <div>
                         <h3>Sky 光遇</h3>
-                        <div class="save-meta">2021.10 – 已退坑 · 兩隻主號 12 翼</div>
+                        <div class="save-meta">2021.10 – 算是退坑 · 兩隻主號 12 翼</div>
                     </div>
                 </div>
 
@@ -807,34 +843,53 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
                     <li class="on"><b>2025.08</b>回坑</li>
                     <li><b>2025.10</b>退坑</li>
                     <li class="on"><b>2026.06</b>回坑</li>
-                    <li><b>目前</b>退坑</li>
+                    <li><b>目前</b>算是退坑</li>
                 </ol>
 
-                <dl class="info" style="margin-top:8px">
-                    <dt>備註</dt><dd>凜櫻雪</dd>
-                    <dt>帳號</dt><dd>主要玩兩隻號，另有一隻無翼和三隻小號</dd>
-                    <dt>翼數</dt><dd>兩隻號最高 12 翼，大約 210–220</dd>
-                    <dt>身高</dt><dd>兩隻號目前都是 1 號</dd>
-                    <dt>畢業季節</dt><dd>飛翔只有一隻號有季卡。深淵到歐若拉／雙星畢業，梵谷正在努力。</dd>
-                    <dt>常駐髮型</dt><dd>杏花，偶爾也會換換其他的</dd>
-                    <dt>友圈</dt><dd>3 個現友，其中 1 個不常上，另有 3～5 個網友</dd>
-                </dl>
+                <figure style="margin:12px 0 4px">
+                    <!-- 照片從「成就紀錄」搬進光遇卡；WebP＋srcset，手機只載 800px 版本，loading="lazy" 延後載入 -->
+                    <img class="photo"
+                         src="images/sky.webp"
+                         srcset="images/sky-800.webp 800w, images/sky.webp 1600w"
+                         sizes="(min-width: 768px) 46vw, 100vw"
+                         width="1600" height="1200"
+                         alt="光遇截圖：兩隻穿著藍色披風的光之子躺在草地上"
+                         loading="lazy" decoding="async">
+                    <figcaption>📸 兩隻號在草地上發呆。</figcaption>
+                </figure>
 
-                <div class="sub-label" style="margin-top:14px">🪽 技能</div>
-                <ul class="skill-list">
-                    <li><span class="gem"></span>暴風眼一二段直飛</li>
-                    <li><span class="gem"></span>土／風／火試煉速通</li>
-                    <li><span class="gem"></span>馴龍</li>
-                    <li><span class="gem"></span>幾乎全圖金人<small>少數幾個還不熟</small></li>
-                    <li><span class="gem"></span>水試煉捷徑<small>練習中</small></li>
-                </ul>
-                <p class="muted small" style="margin-top:10px">
-                    金人因為中間退坑過，有幾個還不太熟。風試煉主要是兩隻號背背飛上去；風試煉想吃大蠟拿小金人需要解傳送，不然單人速通風試煉還不太熟練。
-                </p>
+                <p class="muted" style="margin-top:10px">算是退坑了，但偶爾會上去看看 🕯️</p>
 
-                <div class="sub-label" style="margin-top:14px">🕒 以前的上線時間＆跑圖習慣</div>
-                <p>以前通常 <b>下午＆晚上</b> 上線。沒什麼事的話幾乎都是刷新開始跑，多半是吃海膽、聖島、雨林前半、吃饅頭、3 個試煉，這樣大概可以 15 蠟。</p>
-                <p class="muted">現在算是退坑了，這裡留著當作存檔紀錄。</p>
+                <!-- 改動：已退坑，帳號資料、技能、以前的習慣收進折疊區，卡片不會太長 -->
+                <details style="margin-top:12px">
+                    <summary>📋 帳號資料、技能＆以前的習慣</summary>
+                    <div class="body">
+                        <dl class="info">
+                            <dt>備註</dt><dd>凜櫻雪</dd>
+                            <dt>帳號</dt><dd>主要玩兩隻號，另有一隻無翼和三隻小號</dd>
+                            <dt>翼數</dt><dd>兩隻號最高 12 翼，大約 210–220</dd>
+                            <dt>身高</dt><dd>兩隻號目前都是 1 號</dd>
+                            <dt>畢業季節</dt><dd>飛翔只有一隻號有季卡。深淵到歐若拉／雙星畢業，梵谷正在努力。</dd>
+                            <dt>常駐髮型</dt><dd>杏花，偶爾也會換換其他的</dd>
+                            <dt>友圈</dt><dd>3 個現友，其中 1 個不常上，另有 3～5 個網友</dd>
+                        </dl>
+
+                        <div class="sub-label" style="margin-top:16px">🪽 技能</div>
+                        <ul class="skill-list">
+                            <li><span class="gem"></span>暴風眼一二段直飛</li>
+                            <li><span class="gem"></span>土／風／火試煉速通</li>
+                            <li><span class="gem"></span>馴龍</li>
+                            <li><span class="gem"></span>幾乎全圖金人<small>少數幾個還不熟</small></li>
+                            <li><span class="gem"></span>水試煉捷徑<small>練習中</small></li>
+                        </ul>
+                        <p class="muted small" style="margin-top:10px">
+                            金人因為中間退坑過，有幾個還不太熟。風試煉主要是兩隻號背背飛上去；風試煉想吃大蠟拿小金人需要解傳送，不然單人速通風試煉還不太熟練。
+                        </p>
+
+                        <div class="sub-label" style="margin-top:14px">🕒 以前的上線時間＆跑圖習慣</div>
+                        <p>以前通常 <b>下午＆晚上</b> 上線。沒什麼事的話幾乎都是刷新開始跑，多半是吃海膽、聖島、雨林前半、吃饅頭、3 個試煉，這樣大概可以 15 蠟。</p>
+                    </div>
+                </details>
             </article>
 
             <!-- 星布谷地 -->
@@ -843,7 +898,7 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
                     <span data-icon-of="starvalley"></span>
                     <div>
                         <h3>星布谷地</h3>
-                        <div class="save-meta">NEW · 新坑</div>
+                        <div class="save-meta">NEW · 有玩過三測</div>
                     </div>
                 </div>
                 <!-- 自介之後再寫：寫好後把這個 .wip 區塊換成內容即可 -->
@@ -855,49 +910,13 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
 
 
     <!-- =====================================================
-         ④ 成就紀錄（作品集）
-         各遊戲的里程碑集中成一區，光遇截圖當作「作品集」展示。
-         光遇技能放在「遊戲經歷」的光遇存檔卡裡。
-         ===================================================== -->
-    <section class="section" id="achievements" aria-labelledby="achievements-title">
-        <div class="section-head">
-            <div class="label">03 · Achievements</div>
-            <h2 id="achievements-title">成就紀錄</h2>
-            <p>一點點可以拿出來炫耀的存檔。</p>
-        </div>
-
-        <div class="grid cols-2">
-            <div class="card facet full reveal">
-                <h3>🏆 成就紀錄</h3>
-                <ul class="skill-list">
-                    <li><span class="gem"></span>原神全圖探索度 100%</li>
-                    <li><span class="gem"></span>星穹鐵道開服至今，黃泉 6+1</li>
-                </ul>
-            </div>
-
-            <figure class="full reveal">
-                <!-- 改動：JPEG → WebP，並用 srcset 讓手機只載 800px 版本（約 40KB）；loading="lazy" 延後載入 -->
-                <img class="photo"
-                     src="images/sky.webp"
-                     srcset="images/sky-800.webp 800w, images/sky.webp 1600w"
-                     sizes="(min-width: 1024px) 94vw, 100vw"
-                     width="1600" height="1200"
-                     alt="光遇截圖：兩隻穿著藍色披風的光之子躺在草地上"
-                     loading="lazy" decoding="async">
-                <figcaption>📸 存檔截圖：兩隻號在草地上發呆。</figcaption>
-            </figure>
-        </div>
-    </section>
-
-
-    <!-- =====================================================
-         ⑤ 加好友（原本的遊戲 ID 功能）
+         ④ 加好友（原本的遊戲 ID 功能）
          ===================================================== -->
     <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="section-head">
-            <div class="label">04 · Contact</div>
+            <div class="label">03 · Contact</div>
             <h2 id="contact-title">加好友</h2>
-            <p>點「複製」就能直接複製 UID／好友碼／Discord。光遇已退坑，好友碼先留著。</p>
+            <p>點「複製」就能直接複製 UID／好友碼／Discord。光遇算是退坑，但偶爾會上去看看，好友碼先留著。</p>
         </div>
         <div id="game-list"></div>
     </section>
@@ -923,6 +942,16 @@ document.documentElement.classList.add("js");
    emoji：圖片載入失敗時改顯示的 emoji
    ========================================================= */
 const games = [
+    // 改動：Discord 是最主要的聯絡方式，排在加好友的第一個
+    {
+        key: "discord",
+        name: "Discord",
+        type: "使用者名稱",
+        label: "ID",      // 複製列左邊的小字（沒填就用 type）
+        id: "rin_chan_753",
+        emoji: "💬",
+        icon: "images/discord.svg"
+    },
     {
         key: "genshin",
         name: "原神",
@@ -946,15 +975,6 @@ const games = [
         id: "800005948",
         emoji: "🐑",
         icon: "images/star-valley.webp"
-    },
-    {
-        key: "discord",
-        name: "Discord",
-        type: "使用者名稱",
-        label: "ID",      // 複製列左邊的小字（沒填就用 type）
-        id: "rin_chan_753",
-        emoji: "💬",
-        icon: "images/discord.svg"
     },
     {
         key: "sky",
@@ -1250,10 +1270,10 @@ function setCurrent(id) {
 const spy = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) setCurrent(en.target.id); });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["top", "about", "journey", "achievements", "contact"].forEach(id => spy.observe(document.getElementById(id)));
+["top", "about", "journey", "contact"].forEach(id => spy.observe(document.getElementById(id)));
 
 /* 舊網址相容：以前分享出去的 #home、#me、#friend 等，自動對應到新區塊 */
-const oldHash = { home: "top", me: "about", friend: "contact", skills: "achievements" };
+const oldHash = { home: "top", me: "about", friend: "contact", skills: "journey", achievements: "journey" };
 const h = location.hash.slice(1);
 if (oldHash[h]) {
     history.replaceState(null, "", "#" + oldHash[h]);
