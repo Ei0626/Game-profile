@@ -417,6 +417,7 @@ figure figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 8px; }
     clip-path: var(--chamfer-sm);
 }
 .game-card .uid-row { margin-top: 14px; }
+.uid-row.extra { margin-top: 8px !important; }
 
 .uid-label, .friend-number { width: 64px; flex-shrink: 0; color: var(--text-2); font-size: 13px; }
 .uid, .friend-value {
@@ -973,6 +974,10 @@ const games = [
         name: "星布谷地",
         type: "UID",
         id: "800005948",
+        // 額外的複製列，會排在 UID 下面（label 是左邊的小字）
+        extras: [
+            { label: "星空碼", id: "ASIA-J6RRJ9YW" }
+        ],
         emoji: "🐑",
         icon: "images/star-valley.webp"
     },
@@ -1058,11 +1063,18 @@ function createGameHeader(game) {
         </div>`;
 }
 
+// UID 下面的額外複製列（例如星布谷地的星空碼）
+function createExtraRows(game) {
+    return (game.extras || []).map(x =>
+        `<div class="uid-row extra">${createUIDRow(x)}</div>`).join("");
+}
+
 function createUIDCard(game, i) {
     return `
         <section class="game-card facet reveal" style="--d:${i * 60}ms">
             ${createGameHeader(game)}
             <div class="uid-row">${createUIDRow(game)}</div>
+            ${createExtraRows(game)}
         </section>`;
 }
 
@@ -1090,7 +1102,9 @@ document.getElementById("game-list").innerHTML =
 // 存檔卡裡的 UID 列和圖示，也從 games 讀取
 document.querySelectorAll("[data-uid-of]").forEach(row => {
     const game = games.find(g => g.key === row.dataset.uidOf);
-    if (game) row.innerHTML = createUIDRow(game);
+    if (!game) return;
+    row.innerHTML = createUIDRow(game);
+    row.insertAdjacentHTML("afterend", createExtraRows(game));
 });
 document.querySelectorAll("[data-icon-of]").forEach(el => {
     const game = games.find(g => g.key === el.dataset.iconOf);
